@@ -1,0 +1,95 @@
+import type { ReactNode } from 'react';
+import {
+  ActivityIndicator,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  TextInput,
+  View,
+  type TextInputProps,
+} from 'react-native';
+
+import { ThemedText } from '@/components/themed-text';
+import { ThemedView } from '@/components/themed-view';
+import { Spacing } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
+
+export const ACCENT = '#4f46e5';
+const DANGER = '#dc2626';
+
+/** Scrollable, keyboard-aware page with a centered column. */
+export function FormScreen({ children }: { children: ReactNode }) {
+  return (
+    <ThemedView style={styles.flex}>
+      <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
+          <View style={styles.column}>{children}</View>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </ThemedView>
+  );
+}
+
+export function TextField({ label, ...props }: TextInputProps & { label: string }) {
+  const theme = useTheme();
+  return (
+    <View style={styles.field}>
+      <ThemedText type="smallBold">{label}</ThemedText>
+      <TextInput
+        autoCapitalize="none"
+        autoCorrect={false}
+        placeholderTextColor={theme.textSecondary}
+        style={[styles.input, { color: theme.text, backgroundColor: theme.backgroundElement }]}
+        {...props}
+      />
+    </View>
+  );
+}
+
+export function Button({
+  title,
+  onPress,
+  loading = false,
+  variant = 'primary',
+}: {
+  title: string;
+  onPress: () => void;
+  loading?: boolean;
+  variant?: 'primary' | 'secondary' | 'danger';
+}) {
+  const theme = useTheme();
+  const background = variant === 'primary' ? ACCENT : variant === 'danger' ? DANGER : theme.backgroundElement;
+  const color = variant === 'secondary' ? theme.text : '#ffffff';
+  return (
+    <Pressable
+      accessibilityRole="button"
+      disabled={loading}
+      onPress={onPress}
+      style={({ pressed }) => [styles.button, { backgroundColor: background, opacity: pressed || loading ? 0.7 : 1 }]}>
+      {loading ? <ActivityIndicator color={color} /> : <ThemedText style={[styles.buttonText, { color }]}>{title}</ThemedText>}
+    </Pressable>
+  );
+}
+
+export function ErrorMessage({ message }: { message: string | null }) {
+  if (!message) return null;
+  return (
+    <ThemedText accessibilityRole="alert" style={styles.error}>
+      {message}
+    </ThemedText>
+  );
+}
+
+const styles = StyleSheet.create({
+  flex: { flex: 1 },
+  scroll: { flexGrow: 1, justifyContent: 'center', padding: Spacing.four },
+  column: { width: '100%', maxWidth: 420, alignSelf: 'center', gap: Spacing.three },
+  field: { gap: Spacing.one },
+  input: { borderRadius: 10, paddingHorizontal: Spacing.three, paddingVertical: 12, fontSize: 16 },
+  button: { borderRadius: 10, paddingVertical: 14, alignItems: 'center', minHeight: 50, justifyContent: 'center' },
+  buttonText: { fontWeight: 600 },
+  error: { color: DANGER },
+});
+

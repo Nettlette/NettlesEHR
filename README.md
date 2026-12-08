@@ -54,3 +54,8 @@ Join our community of developers creating universal apps.
 
 - [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
 - [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+
+## Commands
+- To add new user
+npm run db:migrate # already run once; creates the tables
+npm run admin -- invite jsmith jsmith@example.com   # prints a temporary password, valid 72 hours

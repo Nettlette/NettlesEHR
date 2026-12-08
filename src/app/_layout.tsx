@@ -1,18 +1,46 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useColorScheme } from 'react-native';
 
+import { AuthProvider, useAuth } from '@/auth/auth-context';
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
 
 SplashScreen.preventAutoHideAsync();
 
-export default function TabLayout() {
+export default function RootLayout() {
   const colorScheme = useColorScheme();
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+      <AuthProvider>
+        <RootNavigator />
+      </AuthProvider>
       <AnimatedSplashOverlay />
-      <AppTabs />
     </ThemeProvider>
+  );
+}
+
+function RootNavigator() {
+  const { status, user } = useAuth();
+  if (status === 'loading') return null; // the splash overlay covers this
+
+  const signedIn = status === 'signedIn';
+  const ready = signedIn && !user?.mustChangePassword;
+
+  // Only screens whose guard is true can be reached; anything else redirects
+  // to the first available screen. Invited users with a temporary password
+  // can only reach change-password until they set their own.
+  return (
+    <Stack>
+      <Stack.Protected guard={ready}>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="two-factor" options={{ title: 'Two-factor authentication' }} />
+      </Stack.Protected>
+      <Stack.Protected guard={signedIn}>
+        <Stack.Screen name="change-password" options={{ title: 'Change password' }} />
+      </Stack.Protected>
+      <Stack.Protected guard={!signedIn}>
+        <Stack.Screen name="login" options={{ headerShown: false }} />
+      </Stack.Protected>
+    </Stack>
   );
 }

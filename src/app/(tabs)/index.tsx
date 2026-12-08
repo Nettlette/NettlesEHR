@@ -1,7 +1,8 @@
 import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
+import { Platform, Pressable, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useAuth, useUser } from '@/auth/auth-context';
 import { AnimatedIcon } from '@/components/animated-icon';
 import { HintRow } from '@/components/hint-row';
 import { ThemedText } from '@/components/themed-text';
@@ -29,9 +30,31 @@ function getDevMenuHint() {
 }
 
 export default function HomeScreen() {
+  const user = useUser();
+  const { notice, clearNotice } = useAuth();
+
   return (
     <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
+      <SafeAreaView style={styles.safeArea} edges={['left', 'right']}>
+        <ThemedView type="backgroundElement" style={styles.signedIn}>
+          <ThemedText type="small" themeColor="textSecondary">
+            Signed in as <ThemedText type="smallBold">{user.username}</ThemedText>
+          </ThemedText>
+        </ThemedView>
+
+        {notice && (
+          <ThemedView accessibilityRole="alert" style={styles.notice}>
+            <ThemedText type="small" style={styles.noticeText}>
+              ✓ {notice}
+            </ThemedText>
+            <Pressable accessibilityRole="button" accessibilityLabel="Dismiss" hitSlop={12} onPress={clearNotice}>
+              <ThemedText type="smallBold" style={styles.noticeText}>
+                ✕
+              </ThemedText>
+            </Pressable>
+          </ThemedView>
+        )}
+
         <ThemedView style={styles.heroSection}>
           <AnimatedIcon />
           <ThemedText type="title" style={styles.title}>
@@ -74,6 +97,27 @@ const styles = StyleSheet.create({
     gap: Spacing.three,
     paddingBottom: BottomTabInset + Spacing.three,
     maxWidth: MaxContentWidth,
+  },
+  signedIn: {
+    alignSelf: 'stretch',
+    marginTop: Spacing.three,
+    paddingHorizontal: Spacing.three,
+    paddingVertical: Spacing.two,
+    borderRadius: Spacing.two,
+  },
+  notice: {
+    alignSelf: 'stretch',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: Spacing.two,
+    paddingHorizontal: Spacing.three,
+    paddingVertical: Spacing.two,
+    borderRadius: Spacing.two,
+    backgroundColor: '#dcfce7',
+  },
+  noticeText: {
+    color: '#166534',
   },
   heroSection: {
     alignItems: 'center',
