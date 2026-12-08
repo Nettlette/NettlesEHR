@@ -13,11 +13,11 @@ import {
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
+import { Accent, Danger, Palette, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
-export const ACCENT = '#4f46e5';
-const DANGER = '#dc2626';
+export const ACCENT = Accent.background;
+const DANGER = Danger.background;
 
 /** Scrollable, keyboard-aware page with a centered column. */
 export function FormScreen({ children }: { children: ReactNode }) {
@@ -57,11 +57,16 @@ export function Button({
   title: string;
   onPress: () => void;
   loading?: boolean;
-  variant?: 'primary' | 'secondary' | 'danger';
+  variant?: 'primary' | 'secondary' | 'danger' | 'blue';
 }) {
   const theme = useTheme();
-  const background = variant === 'primary' ? ACCENT : variant === 'danger' ? DANGER : theme.backgroundElement;
-  const color = variant === 'secondary' ? theme.text : '#ffffff';
+  const background = {
+    primary: ACCENT,
+    danger: DANGER,
+    blue: Palette.blue,
+    secondary: theme.backgroundElement,
+  }[variant];
+  const color = variant === 'secondary' ? theme.text : variant === 'danger' ? Danger.text : Accent.text;
   return (
     <Pressable
       accessibilityRole="button"
@@ -99,7 +104,7 @@ export function ChoiceChips<T extends string>({
               accessibilityState={{ selected }}
               onPress={() => onChange(o.value)}
               style={[styles.chip, { backgroundColor: selected ? ACCENT : theme.backgroundElement }]}>
-              <ThemedText type="small" style={{ color: selected ? '#ffffff' : theme.text }}>
+              <ThemedText type="small" style={{ color: selected ? Accent.text : theme.text }}>
                 {o.label}
               </ThemedText>
             </Pressable>

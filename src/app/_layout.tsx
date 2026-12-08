@@ -4,13 +4,32 @@ import { useColorScheme } from 'react-native';
 
 import { AuthProvider, useAuth } from '@/auth/auth-context';
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
+import { Accent, Colors, Danger } from '@/constants/theme';
+
+// Navigation (headers, stack backgrounds) using the app palette.
+function navigationTheme(scheme: 'light' | 'dark') {
+  const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
+  const colors = Colors[scheme];
+  return {
+    ...base,
+    colors: {
+      ...base.colors,
+      primary: Accent.background,
+      background: colors.background,
+      card: colors.background,
+      text: colors.text,
+      border: colors.border,
+      notification: Danger.background,
+    },
+  };
+}
 
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+    <ThemeProvider value={navigationTheme(colorScheme === 'dark' ? 'dark' : 'light')}>
       <AuthProvider>
         <RootNavigator />
       </AuthProvider>

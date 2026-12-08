@@ -9,7 +9,7 @@ import { PatientList } from '@/components/patient-list';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { BottomTabInset, MaxContentWidth, Palette, Spacing, Success } from '@/constants/theme';
 
 function getDevMenuHint() {
   if (Platform.OS === 'web') {
@@ -82,7 +82,7 @@ function AccountBanner() {
   const { notice, clearNotice } = useAuth();
   return (
     <>
-      <ThemedView type="backgroundElement" style={styles.signedIn}>
+      <ThemedView type="backgroundMuted" style={[styles.signedIn, styles.outlined]}>
         <ThemedText type="small" themeColor="textSecondary">
           Signed in as <ThemedText type="smallBold">{user.username}</ThemedText>
         </ThemedText>
@@ -128,6 +128,10 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.two,
     borderRadius: Spacing.two,
   },
+  outlined: {
+    borderWidth: 1,
+    borderColor: Palette.grey,
+  },
   notice: {
     alignSelf: 'stretch',
     flexDirection: 'row',
@@ -137,10 +141,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.two,
     borderRadius: Spacing.two,
-    backgroundColor: '#dcfce7',
+    backgroundColor: Success.background,
   },
   noticeText: {
-    color: '#166534',
+    color: Success.text,
   },
   heroSection: {
     alignItems: 'center',

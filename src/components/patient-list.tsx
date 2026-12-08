@@ -7,7 +7,7 @@ import { AllergyList } from '@/components/allergy-list';
 import { ErrorMessage } from '@/components/form';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { BottomTabInset, MaxContentWidth, Palette, Spacing } from '@/constants/theme';
 import { ageLabel, fullName, sexLabel, type Patient } from '@/lib/patients';
 
 /** All patients (staff only), sorted by last then first name. Tap a row to open the patient. */
@@ -74,7 +74,7 @@ function PatientRow({ patient }: { patient: Patient }) {
       accessibilityLabel={`${fullName(patient)}, MRN ${patient.mrn}`}
       onPress={() => router.push({ pathname: '/patient/[id]', params: { id: patient.id } })}
       style={({ pressed }) => pressed && styles.pressed}>
-      <ThemedView type="backgroundElement" style={styles.row}>
+      <ThemedView type="backgroundMuted" style={styles.row}>
         <View style={styles.topLine}>
           <ThemedText type="smallBold" style={styles.name}>
             {fullName(patient)}
@@ -100,7 +100,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   header: { gap: Spacing.three, marginBottom: Spacing.one },
-  row: { borderRadius: 10, padding: Spacing.three, gap: Spacing.one },
+  row: { borderRadius: 10, padding: Spacing.three, gap: Spacing.one, borderWidth: 1, borderColor: Palette.grey },
   topLine: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: Spacing.two },
   name: { flexShrink: 1, fontSize: 16 },
   pressed: { opacity: 0.7 },

@@ -7,7 +7,7 @@ import { ROLE_LABELS, ROLES, type Role } from '@/auth/permissions';
 import { ACCENT, ErrorMessage } from '@/components/form';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
+import { Accent, Palette, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 type AdminUser = {
@@ -73,7 +73,7 @@ export default function UsersScreen() {
         renderItem={({ item }) => {
           const isMe = item.id === me.id;
           return (
-            <ThemedView type="backgroundElement" style={styles.card}>
+            <ThemedView type="backgroundMuted" style={styles.card}>
               <ThemedText type="smallBold">
                 {item.username}
                 {isMe ? ' (you)' : ''}
@@ -130,9 +130,9 @@ function RoleChip({
       onPress={onPress}
       style={[
         styles.chip,
-        { backgroundColor: selected ? ACCENT : theme.backgroundSelected, opacity: disabled && !selected ? 0.5 : 1 },
+        { backgroundColor: selected ? ACCENT : theme.background, opacity: disabled && !selected ? 0.5 : 1 },
       ]}>
-      <ThemedText type="small" style={{ color: selected ? '#ffffff' : theme.text }}>
+      <ThemedText type="small" style={{ color: selected ? Accent.text : theme.text }}>
         {label}
       </ThemedText>
     </Pressable>
@@ -142,7 +142,7 @@ function RoleChip({
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   list: { padding: Spacing.three, gap: Spacing.three, width: '100%', maxWidth: 600, alignSelf: 'center' },
-  card: { borderRadius: 10, padding: Spacing.three, gap: Spacing.one },
+  card: { borderRadius: 10, padding: Spacing.three, gap: Spacing.one, borderWidth: 1, borderColor: Palette.grey },
   roles: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two, marginTop: Spacing.two },
   chip: { borderRadius: 999, paddingHorizontal: Spacing.three, paddingVertical: Spacing.one + 2 },
 });

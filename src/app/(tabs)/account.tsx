@@ -6,7 +6,7 @@ import { ROLE_LABELS } from '@/auth/permissions';
 import { Button, FormScreen } from '@/components/form';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
+import { Palette, Spacing } from '@/constants/theme';
 
 export default function AccountScreen() {
   const { signOut } = useAuth();
@@ -14,7 +14,7 @@ export default function AccountScreen() {
 
   return (
     <FormScreen>
-      <ThemedView type="backgroundElement" style={styles.card}>
+      <ThemedView type="backgroundMuted" style={styles.card}>
         <ThemedText type="smallBold">{user.username}</ThemedText>
         <ThemedText type="small" themeColor="textSecondary">
           {user.email}
@@ -26,10 +26,10 @@ export default function AccountScreen() {
           Two-factor authentication: {user.twoFactorEnabled ? 'on' : 'off'}
         </ThemedText>
       </ThemedView>
-      <Button title="Change password" variant="secondary" onPress={() => router.push('/change-password')} />
+      <Button title="Change password" variant="blue" onPress={() => router.push('/change-password')} />
       <Button
         title={user.twoFactorEnabled ? 'Manage two-factor' : 'Turn on two-factor'}
-        variant="secondary"
+        variant="blue"
         onPress={() => router.push('/two-factor')}
       />
       <Button title="Sign out" variant="danger" onPress={signOut} />
@@ -38,5 +38,5 @@ export default function AccountScreen() {
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: 10, padding: Spacing.three, gap: Spacing.one },
+  card: { borderRadius: 10, padding: Spacing.three, gap: Spacing.one, borderWidth: 1, borderColor: Palette.grey },
 });

@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { Spacing } from '@/constants/theme';
+import { Allergy, Spacing } from '@/constants/theme';
 
 /** Allergies as red badges, or "No known allergies". */
 export function AllergyList({ allergies }: { allergies: string[] }) {
@@ -27,6 +27,13 @@ export function AllergyList({ allergies }: { allergies: string[] }) {
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.one },
-  badge: { backgroundColor: '#fee2e2', borderRadius: 999, paddingHorizontal: Spacing.two, paddingVertical: 2 },
-  text: { color: '#991b1b' },
+  badge: {
+    backgroundColor: Allergy.background,
+    borderColor: Allergy.border,
+    borderWidth: 1,
+    borderRadius: 999,
+    paddingHorizontal: Spacing.two,
+    paddingVertical: 2,
+  },
+  text: { color: Allergy.text, fontWeight: 600 },
 });

@@ -2,7 +2,6 @@ import { TabList, Tabs, TabSlot, TabTrigger, type TabTriggerSlotProps } from 'ex
 import { Pressable, StyleSheet } from 'react-native';
 
 import { useCan } from '@/auth/auth-context';
-import { ACCENT } from '@/components/form';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
@@ -19,7 +18,7 @@ export default function ManagementLayout() {
 
   return (
     <Tabs>
-      <TabList style={[styles.tabList, { backgroundColor: theme.background, borderBottomColor: theme.backgroundSelected }]}>
+      <TabList style={[styles.tabList, { backgroundColor: theme.background, borderBottomColor: theme.border }]}>
         {/* Admins only; not rendering the trigger removes the subtab entirely. */}
         {canViewUsers && (
           <TabTrigger name="users" href="/management/users" asChild>
@@ -51,8 +50,8 @@ function SubTabButton({ children, isFocused, ref: _ref, ...props }: TabTriggerSl
       accessibilityState={{ selected: isFocused }}
       style={({ pressed }) => [styles.subTab, pressed && styles.pressed]}>
       <ThemedView
-        style={[styles.subTabInner, { borderBottomColor: isFocused ? ACCENT : 'transparent', backgroundColor: 'transparent' }]}>
-        <ThemedText type="smallBold" style={{ color: isFocused ? ACCENT : theme.textSecondary }}>
+        style={[styles.subTabInner, { borderBottomColor: isFocused ? theme.accentText : 'transparent', backgroundColor: 'transparent' }]}>
+        <ThemedText type="smallBold" style={{ color: isFocused ? theme.accentText : theme.textSecondary }}>
           {children}
         </ThemedText>
       </ThemedView>

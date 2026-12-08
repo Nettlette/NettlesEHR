@@ -8,7 +8,7 @@ import { ErrorMessage } from '@/components/form';
 import { HeaderButton } from '@/components/header-button';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { MaxContentWidth, Spacing } from '@/constants/theme';
+import { MaxContentWidth, Palette, Spacing } from '@/constants/theme';
 import { ageLabel, formatDate, fullName, sexLabel, type Patient } from '@/lib/patients';
 
 export default function PatientScreen() {
@@ -43,7 +43,7 @@ export default function PatientScreen() {
           title: patient ? fullName(patient) : 'Patient',
           // Replaces the default back arrow; always returns to Home, even when opened from a link.
           headerBackVisible: false,
-          headerLeft: () => <HeaderButton title="‹ Home" label="Back to Home" onPress={() => router.dismissTo('/')} />,
+          headerLeft: () => <HeaderButton title="‹ Home" label="Back to Home" variant="back" onPress={() => router.dismissTo('/')} />,
           headerRight:
             canEdit && patient
               ? () => (
@@ -90,7 +90,7 @@ export default function PatientScreen() {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <ThemedView type="backgroundElement" style={styles.section}>
+    <ThemedView type="backgroundMuted" style={styles.section}>
       <ThemedText type="smallBold">{title}</ThemedText>
       {children}
     </ThemedView>
@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   content: { padding: Spacing.three, gap: Spacing.three, width: '100%', maxWidth: MaxContentWidth, alignSelf: 'center' },
   heading: { gap: Spacing.one },
-  section: { borderRadius: 10, padding: Spacing.three, gap: Spacing.two },
+  section: { borderRadius: 10, padding: Spacing.three, gap: Spacing.two, borderWidth: 1, borderColor: Palette.grey },
   field: { flexDirection: 'row', gap: Spacing.three },
   label: { width: 110 },
   value: { flex: 1 },
