@@ -1,23 +1,25 @@
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
-import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, Alert, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { useAuth, useCan } from '@/auth/auth-context';
 import { AllergyList } from '@/components/allergy-list';
 import { Button, ErrorMessage } from '@/components/form';
-import { HeaderButton } from '@/components/header-button';
+import { usePatientContext } from '@/components/patient-context';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Accent, Danger, MaxContentWidth, Palette, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import type { EmergencyContact } from '@/lib/contacts';
-import { ageLabel, formatDate, fullName, sexLabel, type Patient } from '@/lib/patients';
+import { ageLabel, formatDate, sexLabel, type Patient } from '@/lib/patients';
 
-export default function PatientScreen() {
+/** Overview subtab: patient details and emergency contacts. */
+export default function PatientOverviewScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { request } = useAuth();
   const canEdit = useCan('patients.edit');
+  const { setPatient: shareWithHeader } = usePatientContext();
   const [patient, setPatient] = useState<Patient | null>(null);
   const [contacts, setContacts] = useState<EmergencyContact[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -49,6 +51,7 @@ export default function PatientScreen() {
         .then(([p, c]) => {
           if (!cancelled) {
             setPatient(p.patient);
+            shareWithHeader(p.patient); // keeps the header title current after Edit
             setContacts(c.contacts);
             setError(null);
           }
@@ -57,39 +60,16 @@ export default function PatientScreen() {
       return () => {
         cancelled = true;
       };
-    }, [id, request])
+    }, [id, request, shareWithHeader])
   );
 
   return (
     <ThemedView style={styles.flex}>
-      <Stack.Screen
-        options={{
-          title: patient ? fullName(patient) : 'Patient',
-          // Replaces the default back arrow; always returns to Home, even when opened from a link.
-          headerBackVisible: false,
-          headerLeft: () => <HeaderButton title="‹ Home" label="Back to Home" variant="back" onPress={() => router.dismissTo('/')} />,
-          headerRight:
-            canEdit && patient
-              ? () => (
-                  <HeaderButton
-                    icon="pencil-outline"
-                    label={`Edit ${fullName(patient)}`}
-                    onPress={() => router.push({ pathname: '/patient/[id]/edit', params: { id: patient.id } })}
-                  />
-                )
-              : undefined,
-        }}
-      />
       <ScrollView contentContainerStyle={styles.content}>
         <ErrorMessage message={error} />
         {!patient && !error && <ActivityIndicator />}
         {patient && (
           <>
-            <View style={styles.heading}>
-              <ThemedText type="subtitle">{fullName(patient)}</ThemedText>
-              <ThemedText type="code">MRN {patient.mrn}</ThemedText>
-            </View>
-
             <Section title="Details">
               <Field label="Date of birth" value={`${formatDate(patient.birthdate)} (${ageLabel(patient.age)})`} />
               <Field label="Sex" value={sexLabel(patient.sex)} />
@@ -132,6 +112,7 @@ export default function PatientScreen() {
                 <Button
                   title="+ Add contact"
                   variant="blue"
+                  size="small"
                   onPress={() => router.push({ pathname: '/patient/[id]/contacts/new', params: { id: patient.id } })}
                 />
               )}
@@ -229,7 +210,6 @@ function Field({ label, value }: { label: string; value: string | null }) {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   content: { padding: Spacing.three, gap: Spacing.three, width: '100%', maxWidth: MaxContentWidth, alignSelf: 'center' },
-  heading: { gap: Spacing.one },
   section: { borderRadius: 10, padding: Spacing.three, gap: Spacing.two, borderWidth: 1, borderColor: Palette.grey },
   field: { flexDirection: 'row', gap: Spacing.three },
   label: { width: 110 },

@@ -52,11 +52,14 @@ export function Button({
   onPress,
   loading = false,
   variant = 'primary',
+  size = 'large',
 }: {
   title: string;
   onPress: () => void;
   loading?: boolean;
   variant?: 'primary' | 'secondary' | 'danger' | 'blue';
+  /** large: full width (forms). small: compact, sized to its text. */
+  size?: 'large' | 'small';
 }) {
   const theme = useTheme();
   const background = {
@@ -71,8 +74,14 @@ export function Button({
       accessibilityRole="button"
       disabled={loading}
       onPress={onPress}
-      style={({ pressed }) => [styles.button, { backgroundColor: background, opacity: pressed || loading ? 0.7 : 1 }]}>
-      {loading ? <ActivityIndicator color={color} /> : <ThemedText style={[styles.buttonText, { color }]}>{title}</ThemedText>}
+      style={({ pressed }) => [styles.button, size === 'small' && styles.buttonSmall, { backgroundColor: background, opacity: pressed || loading ? 0.7 : 1 }]}>
+      {loading ? (
+        <ActivityIndicator color={color} />
+      ) : (
+        <ThemedText type={size === 'small' ? 'small' : undefined} style={[styles.buttonText, { color }]}>
+          {title}
+        </ThemedText>
+      )}
     </Pressable>
   );
 }
@@ -140,6 +149,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   button: { borderRadius: 10, paddingVertical: 14, alignItems: 'center', minHeight: 50, justifyContent: 'center' },
+  buttonSmall: { alignSelf: 'flex-start', minHeight: 36, paddingVertical: Spacing.two, paddingHorizontal: Spacing.three, borderRadius: 8 },
   buttonText: { fontWeight: 600 },
   error: { color: DANGER },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
