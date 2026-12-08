@@ -54,8 +54,9 @@ function RootNavigator() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="two-factor" options={{ title: 'Two-factor authentication' }} />
         <Stack.Screen name="patient/new" options={{ title: 'New Patient' }} />
-        <Stack.Screen name="patient/[id]/index" options={{ title: 'Patient' }} />
         <Stack.Screen name="patient/[id]/edit" options={{ title: 'Edit Patient' }} />
+        <Stack.Screen name="patient/[id]/contacts/new" options={{ title: 'Add Emergency Contact' }} />
+        <Stack.Screen name="patient/[id]/contacts/[contactId]" options={{ title: 'Edit Emergency Contact' }} />
       </Stack.Protected>
       <Stack.Protected guard={signedIn}>
         <Stack.Screen name="change-password" options={{ title: 'Change password' }} />

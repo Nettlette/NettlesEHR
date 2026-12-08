@@ -13,7 +13,7 @@ import {
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Accent, Danger, Palette, Spacing } from '@/constants/theme';
+import { Accent, Colors, Danger, Palette, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 export const ACCENT = Accent.background;
@@ -33,15 +33,14 @@ export function FormScreen({ children }: { children: ReactNode }) {
 }
 
 export function TextField({ label, ...props }: TextInputProps & { label: string }) {
-  const theme = useTheme();
   return (
     <View style={styles.field}>
       <ThemedText type="smallBold">{label}</ThemedText>
       <TextInput
         autoCapitalize="none"
         autoCorrect={false}
-        placeholderTextColor={theme.textSecondary}
-        style={[styles.input, { color: theme.text, backgroundColor: theme.backgroundElement }]}
+        placeholderTextColor={Colors.light.textSecondary}
+        style={styles.input}
         {...props}
       />
     </View>
@@ -129,7 +128,17 @@ const styles = StyleSheet.create({
   scroll: { flexGrow: 1, justifyContent: 'center', padding: Spacing.four },
   column: { width: '100%', maxWidth: 420, alignSelf: 'center', gap: Spacing.three },
   field: { gap: Spacing.one },
-  input: { borderRadius: 10, paddingHorizontal: Spacing.three, paddingVertical: 12, fontSize: 16 },
+  // White with a blue border in both themes, so the text is always black.
+  input: {
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: Palette.blue,
+    backgroundColor: Palette.white,
+    color: Palette.black,
+    paddingHorizontal: Spacing.three,
+    paddingVertical: 12,
+    fontSize: 16,
+  },
   button: { borderRadius: 10, paddingVertical: 14, alignItems: 'center', minHeight: 50, justifyContent: 'center' },
   buttonText: { fontWeight: 600 },
   error: { color: DANGER },

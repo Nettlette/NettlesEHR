@@ -2,7 +2,6 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Tabs } from 'expo-router/js-tabs';
 
 import { useCan } from '@/auth/auth-context';
-import { NewPatientButton } from '@/components/new-patient-button';
 import { SectionIcons, type Section } from '@/components/section-icons';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -19,7 +18,6 @@ const SECTIONS: { name: Section; title: string }[] = [
 export default function TabLayout() {
   const theme = useTheme();
   const canViewUsers = useCan('users.view');
-  const canCreatePatients = useCan('patients.create');
 
   return (
     <Tabs
@@ -30,10 +28,10 @@ export default function TabLayout() {
         tabBarLabelStyle: { fontSize: 10, textAlign: 'center' },
       }}>
       <Tabs.Screen
-        name="index"
+        name="(home)"
         options={{
           title: 'Home',
-          headerRight: canCreatePatients ? () => <NewPatientButton /> : undefined,
+          headerShown: false, // the Home stack draws its own header
           tabBarIcon: ({ color, size }) => <Ionicons name="home" color={color as string} size={size} />,
         }}
       />

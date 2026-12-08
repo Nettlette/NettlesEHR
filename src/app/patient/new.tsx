@@ -23,7 +23,8 @@ export default function NewPatientScreen() {
       onSubmit={async (body) => {
         const { patient } = await request<{ patient: Patient }>('/api/patients', body);
         // Replace the form with the new patient's page, so Back returns to the list.
-        router.replace({ pathname: '/patient/[id]', params: { id: patient.id } });
+        // Close this form and open the new patient's page in the tabs underneath.
+        router.dismissTo({ pathname: '/patient/[id]', params: { id: patient.id } });
       }}
     />
   );

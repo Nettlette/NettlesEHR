@@ -26,7 +26,7 @@ type AuthContextValue = {
   verifyTwoFactor: (mfaToken: string, code: string) => Promise<void>;
   signOut: () => Promise<void>;
   /** Signed-in API call (GET without a body, POST with one, unless method is given); signs out on 401. */
-  request: <T>(path: string, body?: unknown, method?: 'GET' | 'POST' | 'PUT') => Promise<T>;
+  request: <T>(path: string, body?: unknown, method?: 'GET' | 'POST' | 'PUT' | 'DELETE') => Promise<T>;
   setUser: (user: User) => void;
   /** One-time message for the next screen (e.g. "Password changed"). */
   notice: string | null;
@@ -105,7 +105,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [session, endSession]);
 
   const request = useCallback(
-    async <T,>(path: string, body?: unknown, method?: 'GET' | 'POST' | 'PUT'): Promise<T> => {
+    async <T,>(path: string, body?: unknown, method?: 'GET' | 'POST' | 'PUT' | 'DELETE'): Promise<T> => {
       try {
         return await api<T>(path, {
           method: method ?? (body === undefined ? 'GET' : 'POST'),
