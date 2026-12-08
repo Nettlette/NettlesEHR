@@ -2,9 +2,10 @@ import * as Device from 'expo-device';
 import { Platform, Pressable, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { useAuth, useUser } from '@/auth/auth-context';
+import { useAuth, useCan, useUser } from '@/auth/auth-context';
 import { AnimatedIcon } from '@/components/animated-icon';
 import { HintRow } from '@/components/hint-row';
+import { PatientList } from '@/components/patient-list';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { WebBadge } from '@/components/web-badge';
@@ -30,30 +31,21 @@ function getDevMenuHint() {
 }
 
 export default function HomeScreen() {
-  const user = useUser();
-  const { notice, clearNotice } = useAuth();
+  // Admins and technicians get the patient list; everyone else the welcome page.
+  const canViewPatients = useCan('patients.view');
+
+  if (canViewPatients) {
+    return (
+      <ThemedView style={styles.flex}>
+        <PatientList header={<AccountBanner />} />
+      </ThemedView>
+    );
+  }
 
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea} edges={['left', 'right']}>
-        <ThemedView type="backgroundElement" style={styles.signedIn}>
-          <ThemedText type="small" themeColor="textSecondary">
-            Signed in as <ThemedText type="smallBold">{user.username}</ThemedText>
-          </ThemedText>
-        </ThemedView>
-
-        {notice && (
-          <ThemedView accessibilityRole="alert" style={styles.notice}>
-            <ThemedText type="small" style={styles.noticeText}>
-              ✓ {notice}
-            </ThemedText>
-            <Pressable accessibilityRole="button" accessibilityLabel="Dismiss" hitSlop={12} onPress={clearNotice}>
-              <ThemedText type="smallBold" style={styles.noticeText}>
-                ✕
-              </ThemedText>
-            </Pressable>
-          </ThemedView>
-        )}
+        <AccountBanner />
 
         <ThemedView style={styles.heroSection}>
           <AnimatedIcon />
@@ -84,7 +76,38 @@ export default function HomeScreen() {
   );
 }
 
+/** "Signed in as …" plus any one-time notice (e.g. after a password change). */
+function AccountBanner() {
+  const user = useUser();
+  const { notice, clearNotice } = useAuth();
+  return (
+    <>
+      <ThemedView type="backgroundElement" style={styles.signedIn}>
+        <ThemedText type="small" themeColor="textSecondary">
+          Signed in as <ThemedText type="smallBold">{user.username}</ThemedText>
+        </ThemedText>
+      </ThemedView>
+
+      {notice && (
+        <ThemedView accessibilityRole="alert" style={styles.notice}>
+          <ThemedText type="small" style={styles.noticeText}>
+            ✓ {notice}
+          </ThemedText>
+          <Pressable accessibilityRole="button" accessibilityLabel="Dismiss" hitSlop={12} onPress={clearNotice}>
+            <ThemedText type="smallBold" style={styles.noticeText}>
+              ✕
+            </ThemedText>
+          </Pressable>
+        </ThemedView>
+      )}
+    </>
+  );
+}
+
 const styles = StyleSheet.create({
+  flex: {
+    flex: 1,
+  },
   container: {
     flex: 1,
     justifyContent: 'center',

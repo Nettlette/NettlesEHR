@@ -73,6 +73,43 @@ export function Button({
   );
 }
 
+/** A row of selectable chips (single choice). */
+export function ChoiceChips<T extends string>({
+  label,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  options: readonly { value: T; label: string }[];
+  value: T | null;
+  onChange: (value: T) => void;
+}) {
+  const theme = useTheme();
+  return (
+    <View style={styles.field}>
+      <ThemedText type="smallBold">{label}</ThemedText>
+      <View accessibilityRole="radiogroup" accessibilityLabel={label} style={styles.chips}>
+        {options.map((o) => {
+          const selected = o.value === value;
+          return (
+            <Pressable
+              key={o.value}
+              accessibilityRole="radio"
+              accessibilityState={{ selected }}
+              onPress={() => onChange(o.value)}
+              style={[styles.chip, { backgroundColor: selected ? ACCENT : theme.backgroundElement }]}>
+              <ThemedText type="small" style={{ color: selected ? '#ffffff' : theme.text }}>
+                {o.label}
+              </ThemedText>
+            </Pressable>
+          );
+        })}
+      </View>
+    </View>
+  );
+}
+
 export function ErrorMessage({ message }: { message: string | null }) {
   if (!message) return null;
   return (
@@ -91,5 +128,7 @@ const styles = StyleSheet.create({
   button: { borderRadius: 10, paddingVertical: 14, alignItems: 'center', minHeight: 50, justifyContent: 'center' },
   buttonText: { fontWeight: 600 },
   error: { color: DANGER },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
+  chip: { borderRadius: 999, paddingHorizontal: Spacing.three, paddingVertical: Spacing.two, minWidth: 48, alignItems: 'center' },
 });
 

@@ -25,8 +25,8 @@ type AuthContextValue = {
   /** Step 2 (2FA only): authenticator code or recovery code. */
   verifyTwoFactor: (mfaToken: string, code: string) => Promise<void>;
   signOut: () => Promise<void>;
-  /** Signed-in API call; signs the user out if the session has expired. */
-  request: <T>(path: string, body?: unknown) => Promise<T>;
+  /** Signed-in API call (GET without a body, POST with one, unless method is given); signs out on 401. */
+  request: <T>(path: string, body?: unknown, method?: 'GET' | 'POST' | 'PUT') => Promise<T>;
   setUser: (user: User) => void;
   /** One-time message for the next screen (e.g. "Password changed"). */
   notice: string | null;
@@ -105,9 +105,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [session, endSession]);
 
   const request = useCallback(
-    async <T,>(path: string, body?: unknown): Promise<T> => {
+    async <T,>(path: string, body?: unknown, method?: 'GET' | 'POST' | 'PUT'): Promise<T> => {
       try {
-        return await api<T>(path, { method: body === undefined ? 'GET' : 'POST', body, token: session?.token });
+        return await api<T>(path, {
+          method: method ?? (body === undefined ? 'GET' : 'POST'),
+          body,
+          token: session?.token,
+        });
       } catch (e) {
         if (e instanceof ApiError && e.status === 401) await endSession();
         throw e;

@@ -58,4 +58,6 @@ Join our community of developers creating universal apps.
 ## Commands
 - To add new user
 npm run db:migrate # already run once; creates the tables
-npm run admin -- invite jsmith jsmith@example.com   # prints a temporary password, valid 72 hours
+npm run admin -- invite jdoe jdoe@example.com technician # role defaults to patient
+npm run admin -- set-role jdoe admin
+npm run admin -- list # now shows roles

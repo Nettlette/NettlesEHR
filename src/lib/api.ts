@@ -7,7 +7,7 @@ export class ApiError extends Error {
   }
 }
 
-type Options = { method?: 'GET' | 'POST'; body?: unknown; token?: string | null };
+type Options = { method?: 'GET' | 'POST' | 'PUT'; body?: unknown; token?: string | null };
 
 /** Calls one of the app's own API routes and returns the parsed JSON. */
 export async function api<T>(path: string, { method = 'GET', body, token }: Options = {}): Promise<T> {

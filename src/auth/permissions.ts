@@ -15,6 +15,7 @@ export const PERMISSIONS = [
   'users.view', // list all user accounts
   'users.manage', // change roles, disable accounts
   'patients.view', // see any patient's details
+  'patients.create', // add new patients
   'patients.edit', // edit patient details
   'records.view', // see any patient's records
   'records.edit', // add or edit records
@@ -25,8 +26,8 @@ export type Permission = (typeof PERMISSIONS)[number];
 const GRANTS: Record<Role, readonly Permission[]> = {
   // Everything.
   admin: PERMISSIONS,
-  // Clinical work, but no account administration or patient demographics edits.
-  technician: ['patients.view', 'records.view', 'records.edit'],
+  // Clinical work and patient details, but no account administration.
+  technician: ['patients.view', 'patients.create', 'patients.edit', 'records.view', 'records.edit'],
   // Only their own information.
   patient: ['records.view_own'],
 };

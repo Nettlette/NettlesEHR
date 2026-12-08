@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Tabs } from 'expo-router/js-tabs';
 
 import { useCan } from '@/auth/auth-context';
+import { NewPatientButton } from '@/components/new-patient-button';
 import { SectionIcons, type Section } from '@/components/section-icons';
 
 // Tab order, left to right: Home, the sections below in this order, (Users), Account.
@@ -16,6 +17,7 @@ const SECTIONS: { name: Section; title: string }[] = [
 
 export default function TabLayout() {
   const canViewUsers = useCan('users.view');
+  const canCreatePatients = useCan('patients.create');
 
   return (
     <Tabs
@@ -29,6 +31,7 @@ export default function TabLayout() {
         name="index"
         options={{
           title: 'Home',
+          headerRight: canCreatePatients ? () => <NewPatientButton /> : undefined,
           tabBarIcon: ({ color, size }) => <Ionicons name="home" color={color as string} size={size} />,
         }}
       />
