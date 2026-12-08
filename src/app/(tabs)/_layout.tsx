@@ -5,12 +5,12 @@ import { useCan } from '@/auth/auth-context';
 import { NewPatientButton } from '@/components/new-patient-button';
 import { SectionIcons, type Section } from '@/components/section-icons';
 
-// Tab order, left to right: Home, the sections below in this order, (Users), Account.
+// Tab order, left to right: Home, the sections below in this order, Account.
+// Users and Equipment live under Management as subtabs.
 const SECTIONS: { name: Section; title: string }[] = [
   { name: 'reports', title: 'Reports' },
   { name: 'billing', title: 'Billing' },
   { name: 'management', title: 'Management' },
-  { name: 'equipment', title: 'Equipment' },
   { name: 'certifications', title: 'Certifications' },
   { name: 'protocols', title: 'Protocols' },
 ];
@@ -44,21 +44,19 @@ export default function TabLayout() {
             name={name}
             options={{
               title,
+              // Management opens on Users for admins, otherwise on Settings.
+              href:
+                name === 'management'
+                  ? canViewUsers
+                    ? '/management/users'
+                    : '/management/settings'
+                  : undefined,
               tabBarIcon: ({ color, size }) => <Icon color={color as string} size={size} />,
             }}
           />
         );
       })}
 
-      <Tabs.Screen
-        name="users"
-        options={{
-          title: 'Users',
-          // Admins only; for everyone else the tab is hidden (and the API refuses them anyway).
-          href: canViewUsers ? undefined : null,
-          tabBarIcon: ({ color, size }) => <Ionicons name="people" color={color as string} size={size} />,
-        }}
-      />
       <Tabs.Screen
         name="account"
         options={{
